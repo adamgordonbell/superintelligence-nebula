@@ -6,7 +6,18 @@ Example commands showing the LLM agent with email and calendar tools.
 
 ```bash
 cd ~/para/projects/superintelligence-nebula
+
+# Set up GLM-4.7 alias (via OpenRouter for now, swap to self-hosted later)
+llm aliases set glm47 openrouter/z-ai/glm-4.7
 ```
+
+### Model options
+
+| Alias | Backend | Notes |
+|-------|---------|-------|
+| `glm47` | OpenRouter | Quick testing, no GPU needed |
+| `glm47` | Self-hosted vLLM | `llm openai-models add glm47 --api-base http://<ec2-ip>:8000/v1 --api-key dummy` |
+| `gpt-5.2` | OpenAI | Original demo model |
 
 ## Test Cases
 
@@ -15,7 +26,7 @@ cd ~/para/projects/superintelligence-nebula
 Ask for a week overview combining calendar and email:
 
 ```bash
-llm -m gpt-5.2 --functions tools.py --td --chain-limit 15 \
+llm -m glm47 --functions tools.py --td --chain-limit 15 \
   "What's today's date? Then check my calendar for this week and also search for any emails about meetings or events I should attend."
 ```
 
@@ -28,7 +39,7 @@ llm -m gpt-5.2 --functions tools.py --td --chain-limit 15 \
 Find upcoming deadlines from email:
 
 ```bash
-llm -m gpt-5.2 --functions tools.py --td --chain-limit 15 \
+llm -m glm47 --functions tools.py --td --chain-limit 15 \
   "Search my work email for Azure-related messages from the last week and tell me what deadlines I need to be aware of. Read the full details of any important ones."
 ```
 
@@ -41,11 +52,11 @@ llm -m gpt-5.2 --functions tools.py --td --chain-limit 15 \
 Prepare for a specific meeting:
 
 ```bash
-llm -m gpt-5.2 --functions tools.py --td --chain-limit 15 \
+llm -m glm47 --functions tools.py --td --chain-limit 15 \
   "I have a meeting with Arun coming up. Check my calendar to find when it is, and search my email for any recent threads with Arun so I can prepare."
 ```
 
-llm -m gpt-5.2 --functions tools.py --td --chain-limit 15 \
+llm -m glm47 --functions tools.py --td --chain-limit 15 \
   "I have a meeting with Arun coming up. Check my calendar to find when it is, and search my email for any recent threads. Whta is the summary?"
 
 **What it does:** Searches calendar for meetings with specific person, searches email for context.
@@ -57,7 +68,7 @@ llm -m gpt-5.2 --functions tools.py --td --chain-limit 15 \
 Quick calendar lookup:
 
 ```bash
-llm -m gpt-5.2 --functions tools.py --td --chain-limit 15 \
+llm -m glm47 --functions tools.py --td --chain-limit 15 \
   "What meetings do I have tomorrow?"
 ```
 
@@ -70,7 +81,7 @@ llm -m gpt-5.2 --functions tools.py --td --chain-limit 15 \
 Find and analyze specific emails:
 
 ```bash
-llm -m gpt-5.2 --functions tools.py --td --chain-limit 15 \
+llm -m glm47 --functions tools.py --td --chain-limit 15 \
   "Search for emails from GitHub in the last 3 days and summarize any action items or things I need to review."
 ```
 
@@ -83,7 +94,7 @@ llm -m gpt-5.2 --functions tools.py --td --chain-limit 15 \
 Find events to attend:
 
 ```bash
-llm -m gpt-5.2 --functions tools.py --td --chain-limit 15 \
+llm -m glm47 --functions tools.py --td --chain-limit 15 \
   "Search my email for any invitations to AI-related events, conferences, or hackathons. What's coming up that I might want to attend?"
 ```
 
@@ -96,7 +107,7 @@ llm -m gpt-5.2 --functions tools.py --td --chain-limit 15 \
 Find upcoming workshops and related emails:
 
 ```bash
-llm -m gpt-5.2 --functions tools.py --td --chain-limit 15 \
+llm -m glm47 --functions tools.py --td --chain-limit 15 \
   "I have some workshops coming up. Can you find them? In the next 90 days? Any related emails?"
 ```
 
