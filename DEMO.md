@@ -7,7 +7,10 @@ Example commands showing the LLM agent with email and calendar tools.
 ```bash
 cd ~/para/projects/superintelligence-nebula
 
-# Set up GLM-4.7 alias (via OpenRouter for now, swap to self-hosted later)
+# Option 1: Self-hosted GLM-4.7-Flash (after pulumi up)
+llm openai-models add glm47 --api-base http://<ec2-ip>:8000/v1 --api-key dummy
+
+# Option 2: OpenRouter (quick testing, no GPU needed)
 llm aliases set glm47 openrouter/z-ai/glm-4.7
 ```
 
@@ -15,9 +18,8 @@ llm aliases set glm47 openrouter/z-ai/glm-4.7
 
 | Alias | Backend | Notes |
 |-------|---------|-------|
-| `glm47` | OpenRouter | Quick testing, no GPU needed |
-| `glm47` | Self-hosted vLLM | `llm openai-models add glm47 --api-base http://<ec2-ip>:8000/v1 --api-key dummy` |
-| `gpt-5.2` | OpenAI | Original demo model |
+| `glm47` | Self-hosted vLLM | GLM-4.7-Flash on g6e.xlarge, `pulumi up` first |
+| `glm47` | OpenRouter | Quick testing, no GPU needed (uses full GLM-4.7) |
 
 ## Test Cases
 

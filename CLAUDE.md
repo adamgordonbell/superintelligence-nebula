@@ -2,28 +2,30 @@
 
 ## Project Overview
 
-Simple Pulumi project to deploy Qwen3-Coder-Next on a single AWS GPU instance.
+Simple Pulumi project to deploy GLM-4.7-Flash on a single AWS GPU instance.
 
 ## Stack
 
 - **Language:** Python
 - **Cloud:** AWS (us-west-2)
 - **Instance:** g6e.xlarge (L40S 48GB VRAM)
-- **Model:** Qwen3-Coder-Next (INT4 quantization)
-- **Server:** vLLM (OpenAI-compatible)
+- **Model:** GLM-4.7-Flash (30B MoE, ~3B active) via `zai-org/GLM-4.7-Flash`
+- **Server:** vLLM nightly (OpenAI-compatible, with GLM tool calling support)
 
 ## Key Files
 
 - `__main__.py` - Pulumi infrastructure code
 - `user_data.sh` - EC2 bootstrap script (installs drivers, starts vLLM)
 - `requirements.txt` - Python dependencies
+- `tools.py` - Email/calendar tools for `llm` CLI demos
 
 ## Design Decisions
 
 1. **EC2 not EKS** - Simplicity for demo purposes
 2. **us-west-2** - G6e availability (not available in ca-central-1)
-3. **INT4 quantization** - Fits in 48GB with room for KV cache
-4. **vLLM** - Best OpenAI-compatible server with tool calling support
+3. **GLM-4.7-Flash** - 30B MoE fits comfortably on 48GB; strong tool calling
+4. **vLLM nightly** - Required for GLM-4.7 support + tool call parser (`--tool-call-parser glm47`)
+5. **`--trust-remote-code`** - Required for GLM architecture
 
 ## Demo Flow
 

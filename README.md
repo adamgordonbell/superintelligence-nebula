@@ -1,12 +1,12 @@
 # Superintelligence Nebula
 
-Deploy Qwen3-Coder-Next on AWS with Pulumi.
+Deploy GLM-4.7-Flash on AWS with Pulumi.
 
 Part of the [Superintelligence Infrastructure](https://www.pulumi.com/product/superintelligence-infrastructure/) demo series.
 
 ## What This Does
 
-Provisions a GPU instance on AWS running vLLM with Qwen3-Coder-Next, exposing an OpenAI-compatible API endpoint.
+Provisions a GPU instance on AWS running vLLM with GLM-4.7-Flash, exposing an OpenAI-compatible API endpoint.
 
 ## Prerequisites
 
@@ -35,8 +35,8 @@ pulumi stack output endpoint
 ```
 EC2 instance (g6e.xlarge - L40S 48GB)
   └── NVIDIA GPU drivers
-       └── Docker + vLLM container
-            └── Qwen3-Coder-Next (INT4)
+       └── vLLM nightly
+            └── GLM-4.7-Flash (30B MoE)
                  └── OpenAI-compatible API :8000
 ```
 
@@ -45,7 +45,7 @@ EC2 instance (g6e.xlarge - L40S 48GB)
 With Simon Willison's `llm` CLI:
 
 ```bash
-llm -m qwen "Write a Python function to parse JSON"
+llm -m glm47 "Write a Python function to parse JSON"
 ```
 
 Or via curl:
@@ -53,7 +53,7 @@ Or via curl:
 ```bash
 curl http://<endpoint>:8000/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -d '{"model": "Qwen/Qwen3-Coder-Next", "messages": [{"role": "user", "content": "Hello"}]}'
+  -d '{"model": "glm-4.7-flash", "messages": [{"role": "user", "content": "Hello"}]}'
 ```
 
 ## Cost
@@ -62,6 +62,6 @@ curl http://<endpoint>:8000/v1/chat/completions \
 
 ## Series
 
-- **nebula** (this one) - Qwen3-Coder-Next on EC2
+- **nebula** (this one) - GLM-4.7-Flash on EC2
 - quasar - coming soon
 - pulsar - coming soon

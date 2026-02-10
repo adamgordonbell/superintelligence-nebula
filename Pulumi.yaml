@@ -1,6 +1,0 @@
-name: superintelligence-nebula
-runtime:
-  name: python
-  options:
-    virtualenv: venv
-description: Deploy Qwen3-Coder-Next on AWS with vLLM
