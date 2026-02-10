@@ -1,0 +1,11 @@
+name: superintelligence-nebula
+description: Deploy GLM-4.7-Flash on AWS GPU instance with vLLM
+runtime:
+  name: python
+  options:
+    toolchain: pip
+    virtualenv: .venv
+config:
+  pulumi:tags:
+    value:
+      pulumi:template: aws-python

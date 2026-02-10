@@ -1,67 +1,92 @@
-# Superintelligence Nebula
+ # AWS Python S3 Bucket Pulumi Template
 
-Deploy GLM-4.7-Flash on AWS with Pulumi.
+ A minimal Pulumi template for provisioning a single AWS S3 bucket using Python.
 
-Part of the [Superintelligence Infrastructure](https://www.pulumi.com/product/superintelligence-infrastructure/) demo series.
+ ## Overview
 
-## What This Does
+ This template provisions an S3 bucket (`pulumi_aws.s3.BucketV2`) in your AWS account and exports its ID as an output. It’s an ideal starting point when:
+  - You want to learn Pulumi with AWS in Python.
+  - You need a barebones S3 bucket deployment to build upon.
+  - You prefer a minimal template without extra dependencies.
 
-Provisions a GPU instance on AWS running vLLM with GLM-4.7-Flash, exposing an OpenAI-compatible API endpoint.
+ ## Prerequisites
 
-## Prerequisites
+ - An AWS account with permissions to create S3 buckets.
+ - AWS credentials configured in your environment (for example via AWS CLI or environment variables).
+ - Python 3.6 or later installed.
+ - Pulumi CLI already installed and logged in.
 
-- AWS credentials configured
-- Pulumi CLI installed
-- Python 3.10+
+ ## Getting Started
 
-## Quick Start
+ 1. Generate a new project from this template:
+    ```bash
+    pulumi new aws-python
+    ```
+ 2. Follow the prompts to set your project name and AWS region (default: `us-east-1`).
+ 3. Change into your project directory:
+    ```bash
+    cd <project-name>
+    ```
+ 4. Preview the planned changes:
+    ```bash
+    pulumi preview
+    ```
+ 5. Deploy the stack:
+    ```bash
+    pulumi up
+    ```
+ 6. Tear down when finished:
+    ```bash
+    pulumi destroy
+    ```
 
-```bash
-# Install dependencies
-pip install -r requirements.txt
+ ## Project Layout
 
-# Configure
-pulumi config set aws:region us-west-2
+ After running `pulumi new`, your directory will look like:
+ ```
+ ├── __main__.py         # Entry point of the Pulumi program
+ ├── Pulumi.yaml         # Project metadata and template configuration
+ ├── requirements.txt    # Python dependencies
+ └── Pulumi.<stack>.yaml # Stack-specific configuration (e.g., Pulumi.dev.yaml)
+ ```
 
-# Deploy
-pulumi up
+ ## Configuration
 
-# Get the endpoint
-pulumi stack output endpoint
-```
+ This template defines the following config value:
 
-## Architecture
+ - `aws:region` (string)
+   The AWS region to deploy resources into.
+   Default: `us-east-1`
 
-```
-EC2 instance (g6e.xlarge - L40S 48GB)
-  └── NVIDIA GPU drivers
-       └── vLLM nightly
-            └── GLM-4.7-Flash (30B MoE)
-                 └── OpenAI-compatible API :8000
-```
+ View or update configuration with:
+ ```bash
+ pulumi config get aws:region
+ pulumi config set aws:region us-west-2
+ ```
 
-## Using the Endpoint
+ ## Outputs
 
-With Simon Willison's `llm` CLI:
+ Once deployed, the stack exports:
 
-```bash
-llm -m glm47 "Write a Python function to parse JSON"
-```
+ - `bucket_name` — the ID of the created S3 bucket.
 
-Or via curl:
+ Retrieve outputs with:
+ ```bash
+ pulumi stack output bucket_name
+ ```
 
-```bash
-curl http://<endpoint>:8000/v1/chat/completions \
-  -H "Content-Type: application/json" \
-  -d '{"model": "glm-4.7-flash", "messages": [{"role": "user", "content": "Hello"}]}'
-```
+ ## Next Steps
 
-## Cost
+ - Customize `__main__.py` to add or configure additional resources.
+ - Explore the Pulumi AWS SDK: https://www.pulumi.com/registry/packages/aws/
+ - Break your infrastructure into modules for better organization.
+ - Integrate into CI/CD pipelines for automated deployments.
 
-~$1.50/hour for g6e.xlarge on-demand. Remember to `pulumi destroy` when done.
+ ## Help and Community
 
-## Series
+ If you have questions or need assistance:
+ - Pulumi Documentation: https://www.pulumi.com/docs/
+ - Community Slack: https://slack.pulumi.com/
+ - GitHub Issues: https://github.com/pulumi/pulumi/issues
 
-- **nebula** (this one) - GLM-4.7-Flash on EC2
-- quasar - coming soon
-- pulsar - coming soon
+ Contributions and feedback are always welcome!
